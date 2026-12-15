@@ -3,181 +3,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rana Ali | Personal Portfolio</title>
+<meta name="theme-color" content="#090909">
+<title>Rana Ali | Official Portfolio</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+:root {
+  --bg: #090909;
+  --gold: #d8b56a;
+  --white: #f5f1e8;
+  --muted: #aaa49a;
+  --panel: #151515;
 }
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
-    font-family: Arial, sans-serif;
-    background: #080808;
-    color: white;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
 }
-
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background: #080808;
-    border-bottom: 1px solid #b89542;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+  position: sticky;
+  top: 0;
+  background: #101010;
+  border-bottom: 1px solid #3b3020;
+  padding: 18px 0;
+  z-index: 10;
 }
-
-.logo {
-    color: #d6b45c;
-    font-size: 23px;
-    font-weight: bold;
-}
-
 nav {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
 }
-
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.logo span, h1 span, h2 span {
+  color: var(--gold);
+}
 nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
+  color: var(--white);
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
 }
+nav a:hover { color: var(--gold); }
 
-nav a:hover {
-    color: #d6b45c;
+.hero {
+  min-height: 570px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+  padding: 75px 0;
 }
+.hero-content { max-width: 650px; }
+.hero h1 {
+  font-size: clamp(48px, 8vw, 85px);
+  line-height: 1.1;
+  margin: 15px 0;
+}
+.hero p, .about p, .card p {
+  color: var(--muted);
+}
+.tag {
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  margin: 20px 8px 0 0;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--gold);
+}
+.btn.primary {
+  background: var(--gold);
+  color: #111;
+}
+.btn:hover { opacity: .8; }
 
+.photo {
+  width: 290px;
+  height: 360px;
+  border: 2px solid var(--gold);
+  border-radius: 150px 150px 12px 12px;
+  object-fit: cover;
+  background: #222;
+}
 section {
-    min-height: 80vh;
-    padding: 90px 10%;
-    display: none;
+  padding: 75px 0;
+  border-top: 1px solid #282218;
 }
-
-section.active {
-    display: block;
-    animation: appear 0.5s ease;
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.home {
-    text-align: center;
-    padding-top: 130px;
-}
-
-.profile {
-    width: 125px;
-    height: 125px;
-    border: 3px solid #d6b45c;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #d6b45c;
-    font-size: 40px;
-    font-weight: bold;
-    margin: 0 auto 25px;
-    box-shadow: 0 0 20px #b8954260;
-}
-
-h1 {
-    font-size: 48px;
-    color: #d6b45c;
-    margin-bottom: 15px;
-}
-
 h2 {
-    color: #d6b45c;
-    font-size: 32px;
-    margin-bottom: 25px;
+  font-size: 38px;
+  margin: 10px 0 25px;
 }
-
-p {
-    color: #cccccc;
-    line-height: 1.8;
-    font-size: 17px;
-    max-width: 800px;
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
 }
-
-button {
-    background: #d6b45c;
-    color: black;
-    border: none;
-    padding: 13px 25px;
-    margin-top: 25px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    background: white;
-}
-
 .card {
-    background: #111111;
-    border: 1px solid #9d803e;
-    padding: 25px;
-    margin: 18px 0;
-    border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid #46371f;
+  padding: 25px;
+  border-radius: 10px;
 }
-
 .card h3 {
-    color: #d6b45c;
-    margin-bottom: 12px;
+  color: var(--gold);
+  margin-bottom: 12px;
 }
-
 .skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-
-.skill {
-    border: 1px solid #d6b45c;
-    color: #d6b45c;
-    padding: 12px 18px;
-    border-radius: 5px;
+.skills span {
+  border: 1px solid var(--gold);
+  padding: 9px 17px;
+  border-radius: 30px;
+  color: var(--gold);
 }
-
+.contact {
+  text-align: center;
+  background: #15120d;
+  border: 1px solid #46371f;
+  border-radius: 12px;
+  padding: 40px 20px;
+}
 footer {
-    text-align: center;
-    padding: 25px;
-    border-top: 1px solid #9d803e;
-    color: #aaa;
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  border-top: 1px solid #46371f;
 }
-
-footer span {
-    color: #d6b45c;
-}
-
-@media(max-width: 700px) {
-    header {
-        flex-direction: column;
-        gap: 18px;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 13px;
-    }
-
-    h1 {
-        font-size: 36px;
-    }
-
-    section {
-        padding: 65px 7%;
-    }
+footer a { color: var(--gold); }
+@media(max-width: 750px) {
+  nav { gap: 15px; }
+  nav div { display: flex; flex-wrap: wrap; gap: 10px; }
+  nav a { margin: 0; }
+  .hero { flex-direction: column-reverse; text-align: center; }
+  .photo { width: 230px; height: 280px; }
+  h2 { font-size: 30px; }
 }
 </style>
 </head>
@@ -185,138 +165,250 @@ footer span {
 <body>
 
 <header>
-    <div class="logo">RANA ALI</div>
-
+  <div class="container">
     <nav>
-        <a href="#" onclick="showPage('home')">Home</a>
-        <a href="#" onclick="showPage('about')">About</a>
-        <a href="#" onclick="showPage('education')">Education</a>
-        <a href="#" onclick="showPage('achievements')">Achievements</a>
-        <a href="#" onclick="showPage('skills')">Skills</a>
-        <a href="#" onclick="showPage('projects')">Projects</a>
-        <a href="#" onclick="showPage('contact')">Contact</a>
+      <div class="logo">RANA <span>ALI.</span></div>
+      <div>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </div>
     </nav>
+  </div>
 </header>
 
-<section id="home" class="active home">
-    <div class="profile">RA</div>
-    <h1>RANA ALI</h1>
-    <p>BS Computer Science Student | E-Commerce Entrepreneur</p>
-    <p>Welcome to my personal portfolio website.</p>
-    <button onclick="showPage('about')">Explore More</button>
-</section>
+<main>
+
+<div class="container hero">
+  <div class="hero-content">
+    <div class="tag">Personal Portfolio</div>
+    <h1>Rana <span>Ali.</span></h1>
+    <h3>Computer Science Student | E-commerce Enthusiast</h3>
+    <p>
+      Welcome to my professional portfolio. I am interested in
+      technology, artificial intelligence, entrepreneurship and
+      online business. I enjoy learning new skills and building
+      meaningful digital projects.
+    </p>
+    <a href="#projects" class="btn primary">Explore My Work</a>
+    <a href="#contact" class="btn">Contact Me</a>
+  </div>
+
+  <img src="profile.jpg" alt="Rana Ali Profile Photo" class="photo">
+</div>
 
 <section id="about">
-    <h2>About Me</h2>
-    <div class="card">
-        <h3>Who Am I?</h3>
-        <p>
-            My name is Rana Ali. I am a student of BS Computer Science
-            at the University of Gujrat. Along with my studies, I also
-            work in e-commerce on eBay and multiple online platforms.
-            I am interested in technology, online business and
-            learning new digital skills.
-        </p>
-    </div>
+<div class="container">
+  <div class="tag">Introduction</div>
+  <h2>About <span>Me</span></h2>
+  <div class="about">
+    <p>
+      Hello! I am Rana Ali, a Bachelor of Science in Computer Science
+      student with a strong interest in technology, entrepreneurship
+      and digital business.
+    </p>
+    <br>
+    <p>
+      I have experience working on eBay and multiple online selling
+      platforms. My interests include e-commerce, online marketplaces,
+      artificial intelligence and digital innovation.
+    </p>
+    <br>
+    <p>
+      I have also completed an AI course through the One Million
+      Prompters initiative in Dubai. I believe in continuous learning,
+      practical experience and personal development.
+    </p>
+    <br>
+    <p>
+      My goal is to combine my technical knowledge and business
+      experience to create useful digital solutions and build a
+      successful professional career.
+    </p>
+  </div>
+</div>
 </section>
 
 <section id="education">
-    <h2>My Education</h2>
+<div class="container">
+  <div class="tag">Academic Background</div>
+  <h2>My <span>Education</span></h2>
 
+  <div class="cards">
     <div class="card">
-        <h3>Current Education</h3>
-        <p>BS Computer Science</p>
-        <p>University of Gujrat (UOG)</p>
-        <p>Currently Studying</p>
+      <h3>BS in Computer Science</h3>
+      <p><strong>Currently Studying</strong></p>
+      <p>Bachelor of Science in Computer Science</p>
+      <p>University of Gujrat</p>
     </div>
 
     <div class="card">
-        <h3>Intermediate</h3>
-        <p>FSc Pre-Engineering</p>
-        <p>Superior College Daska</p>
+      <h3>FSc Pre-Engineering</h3>
+      <p>Superior College, Daska</p>
+      <p>Intermediate Education</p>
     </div>
-</section>
-
-<section id="achievements">
-    <h2>Achievements & Experience</h2>
-
-    <div class="card">
-        <h3>E-Commerce Experience</h3>
-        <p>Working with eBay and multiple online selling platforms.</p>
-    </div>
-
-    <div class="card">
-        <h3>Learning Journey</h3>
-        <p>Developing knowledge in computer science, technology
-        and digital business.</p>
-    </div>
+  </div>
+</div>
 </section>
 
 <section id="skills">
-    <h2>My Skills</h2>
+<div class="container">
+  <div class="tag">Professional Interests</div>
+  <h2>My <span>Skills</span></h2>
 
-    <div class="skills">
-        <div class="skill">E-Commerce</div>
-        <div class="skill">eBay Product Listing</div>
-        <div class="skill">Online Marketplace Management</div>
-        <div class="skill">HTML</div>
-        <div class="skill">CSS</div>
-        <div class="skill">Python - Learning</div>
-        <div class="skill">Communication</div>
-        <div class="skill">Problem Solving</div>
+  <div class="skills">
+    <span>E-commerce</span>
+    <span>eBay</span>
+    <span>Online Selling Platforms</span>
+    <span>Artificial Intelligence</span>
+    <span>Prompt Engineering</span>
+    <span>Computer Science</span>
+    <span>Communication</span>
+    <span>Digital Business</span>
+    <span>Web Development</span>
+  </div>
+</div>
+</section>
+
+<section id="experience">
+<div class="container">
+  <div class="tag">Professional Background</div>
+  <h2>Work <span>Experience</span></h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>eBay Experience</h3>
+      <p>
+        Worked with eBay and gained practical exposure to
+        online marketplace operations and selling workflows.
+      </p>
     </div>
+
+    <div class="card">
+      <h3>Multiple Online Platforms</h3>
+      <p>
+        Experience working across multiple online selling
+        platforms and understanding different e-commerce processes.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>E-commerce</h3>
+      <p>
+        Interested in online business, product research,
+        marketplace management and digital selling.
+      </p>
+    </div>
+  </div>
+</div>
 </section>
 
 <section id="projects">
-    <h2>My Projects</h2>
+<div class="container">
+  <div class="tag">My Work</div>
+  <h2>My <span>Projects</span></h2>
 
+  <div class="cards">
     <div class="card">
-        <h3>Personal Portfolio Website</h3>
-        <p>A personal website to introduce myself, my education,
-        skills and experience.</p>
+      <h3>Personal Portfolio Website</h3>
+      <p>
+        Designed and published my personal portfolio website
+        using HTML, CSS and GitHub Pages.
+      </p>
+      <a class="btn" href="https://ranaali-prvt.github.io/Rana-Ali-portfolio/" target="_blank">
+        View Project
+      </a>
     </div>
 
     <div class="card">
-        <h3>E-Commerce Work</h3>
-        <p>Online marketplace activities and product listing
-        experience on eBay and other platforms.</p>
+      <h3>E-commerce Experience</h3>
+      <p>
+        Practical experience and learning across eBay
+        and multiple online selling platforms.
+      </p>
     </div>
+
+    <div class="card">
+      <h3>AI Learning</h3>
+      <p>
+        Exploring artificial intelligence and prompt engineering
+        through structured learning.
+      </p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="achievements">
+<div class="container">
+  <div class="tag">Learning & Development</div>
+  <h2>Achievements & <span>Courses</span></h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>AI & Prompt Engineering</h3>
+      <p>
+        Completed an AI course through the
+        One Million Prompters initiative, Dubai.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>E-commerce Course</h3>
+      <p>
+        Completed an e-commerce course covering
+        online business and selling concepts.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Web Development Project</h3>
+      <p>
+        Created and published a personal website using
+        HTML, CSS and GitHub Pages.
+      </p>
+    </div>
+  </div>
+</div>
 </section>
 
 <section id="contact">
-    <h2>Contact Me</h2>
+<div class="container">
+  <div class="contact">
+    <div class="tag">Get In Touch</div>
+    <h2>Let's <span>Connect</span></h2>
+    <p>Follow me or contact me for opportunities and collaboration.</p>
 
-    <div class="card">
-        <h3>Email</h3>
-        <p>azaamalirajpoot811@gmail.com</p>
-        <button onclick="window.location.href='mailto:azaamalirajpoot811@gmail.com'">
-            Send Email
-        </button>
-    </div>
+    <a class="btn primary"
+       href="https://www.instagram.com/ch_walirajpoot/"
+       target="_blank" rel="noopener noreferrer">
+       Instagram: @ch_walirajpoot
+    </a>
 
-    <div class="card">
-        <h3>Instagram</h3>
-        <p>@Ch_walirajpoot</p>
-        <button onclick="window.open('https://www.instagram.com/Ch_walirajpoot/','_blank')">
-            Visit Instagram
-        </button>
-    </div>
+    <a class="btn"
+       href="mailto:your-email@example.com">
+       Email Me
+    </a>
+  </div>
+</div>
 </section>
 
+</main>
+
 <footer>
-    © 2026 <span>RANA ALI</span> | Personal Portfolio
+  <p>© <span id="year"></span> Rana Ali. All Rights Reserved.</p>
+  <p>Designed with <span style="color:#d8b56a">♥</span> in Black & Gold.</p>
 </footer>
 
 <script>
-function showPage(pageId) {
-    document.querySelectorAll("section").forEach(function(section) {
-        section.classList.remove("active");
-    });
-
-    document.getElementById(pageId).classList.add("active");
-    window.scrollTo(0, 0);
-}
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 </script>
 
 </body>
+</html>
 </html>
